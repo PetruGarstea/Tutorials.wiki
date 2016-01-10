@@ -1,5 +1,3 @@
-```bash
-
 1. Install CentOS - minimal iso.
 2. Use official [Linux Quick Guide Installation](http://docs.oracle.com/en/database/database.html) under Installing and Upgrading category.
 3. Install xorg-x11-xauth from repository. 
