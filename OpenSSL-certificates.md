@@ -1,4 +1,4 @@
------------------CA Root----------------------
+# -----------------CA Root----------------------
 openssl genrsa -out rootCA.key 2048
 openssl req -x509 -new -nodes -key rootCA.key -days 9999 -out rootCA.pem
 
