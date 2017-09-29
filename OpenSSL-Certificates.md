@@ -1,20 +1,28 @@
 ### -----------------CA Root----------------------
+```bash
 * openssl genrsa -out rootCA.key 2048
 * openssl req -x509 -new -nodes -key rootCA.key -days 9999 -out rootCA.pem
+```
 
 ### -----------------Self Signed------------------
+```bash
 * openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365
+```
 
 ### -----------------Remove Password--------------
+```bash
 * openssl rsa -in key.pem -out key.pem
+```
 
 ### -----------------Wild Card--------------------
+```bash
 * openssl genrsa -out portal.key 2048
 * openssl req -new -key portal.key -out portal.csr -config portal.cnf
 * openssl x509 -req -days 9999 -in portal.csr -CA rootCA.pem -CAkey rootCA.key -CA createserial -extensions v3_req -out portal.crt -extfile portal.cnf
+```
 
 ### -----------------Portal Cnf--------------------
-
+```bash
 [req_distinguished_name]  
 countryName = Country Name (2 letter code)  
 stateOrProvinceName = State or Province Name (full name)  
@@ -38,4 +46,4 @@ subjectAltName = @alt_names
 
 [alt_names]  
 DNS.1 = *.example.com  
-
+```
