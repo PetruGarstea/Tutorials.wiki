@@ -47,3 +47,22 @@ subjectAltName = @alt_names
 [alt_names]  
 DNS.1 = *.example.com  
 ```
+
+### -----------------Check Cert------------------
+```bash
+openssl rsa -in key.pem -text -noout
+openssl x509 -in portal.crt -text -noout
+openssl req -in portal.csr -text -noout 
+```
+
+### -----------------Verify Cert------------------
+```bash
+penssl rsa -noout -modulus -in key.pem | openssl sha256
+openssl x509 -noout -modulus -in portal.crt | openssl sha256
+openssl req -noout -modulus -in portal.csr | openssl sha256
+```
+
+### -----------------Retrieve Cert------------------
+```bash
+openssl s_client -connect grafana.int.adgear.com:443 2>&1 < /dev/null | sed -n '/-----BEGIN/,/-----END/p' > cert.pem
+```
